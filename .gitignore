@@ -1,0 +1,33 @@
+# Python / Django
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+physioflow/db.sqlite3
+physioflow/media/
+physioflow/staticfiles/
+physioflow/.env
+*.log
+
+# Node / Expo
+PhysioFlowMobile/node_modules/
+PhysioFlowMobile/.expo/
+PhysioFlowMobile/dist/
+PhysioFlowMobile/web-build/
+PhysioFlowMobile/.env.development
+PhysioFlowMobile/.env.production
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# OS
+.DS_Store
+Thumbs.db
