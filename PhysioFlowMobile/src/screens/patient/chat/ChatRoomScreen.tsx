@@ -22,14 +22,17 @@ function ChatRoom({ roomId, title }: { roomId: string; title: string }) {
   const flatRef = useRef<FlatList>(null);
   const { sendMessage, sendTyping } = useChatWebSocket(roomId);
 
-  const { isLoading } = useQuery({
+  const { data: messagesData, isLoading } = useQuery({
     queryKey: ['messages', roomId],
     queryFn: () => chatService.messages(roomId),
-    onSuccess: (data: any) => {
-      const msgs = data?.results || data || [];
-      dispatch(setMessages({ roomId, messages: [...msgs].reverse() }));
-    },
   });
+
+  useEffect(() => {
+    if (messagesData) {
+      const msgs = (messagesData as any)?.results || messagesData || [];
+      dispatch(setMessages({ roomId, messages: [...msgs].reverse() }));
+    }
+  }, [messagesData]);
 
   useEffect(() => {
     if (messages.length > 0) {
